@@ -216,8 +216,8 @@ func process_loop_animation() -> void:
 		_hold_animation_ANIMATEDSPRITE(anim)
 
 ## Play the current idle animation.
-func dance(restart: bool = true, time: float = -1.0) -> void:
-	if current_context < AnimContext.SPECIAL:
+func dance(restart: bool = true, time: float = 0.0) -> void:
+	if current_context >= AnimContext.SPECIAL:
 		return
 		
 	if !can_dance and !dance_animations.has(current_animation):
@@ -249,7 +249,7 @@ func on_beat_hit(current_beat: int, measure_relative: int) -> void:
 		has_measure = true
 	
 	if has_measure:
-		var restart: bool = is_anim_looped(anim_id_to_anim_name(dance_animations[current_dance]))
+		var restart: bool = not is_anim_looped(anim_id_to_anim_name(dance_animations[current_dance]))
 		dance(restart)
 
 func is_anim_looped(anim: StringName) -> bool:
@@ -300,7 +300,10 @@ func _get_anim_duration_secs_ANIMATIONPLAYER(anim: StringName) -> float:
 	return animation_player.get_animation(anim).length
 
 func _play_animation_ANIMATEDSPRITE(anim: StringName = &"", restart: bool = true, time: float = 0.0) -> void:
-	if not animation_player.sprite_frames:
+	if not animation_player.sprite_frames or anim.is_empty():
+		return
+	
+	if not animation_player.sprite_frames.has_animation(anim):
 		return
 	
 	if offsets.has(anim):
@@ -313,8 +316,11 @@ func _play_animation_ANIMATEDSPRITE(anim: StringName = &"", restart: bool = true
 			animation_player.position.x = offsets_to_use.x
 			animation_player.position.y = offsets_to_use.y
 	
-	animation_player.play(anim, 1)
 	if restart:
+		animation_player.stop()
+	
+	animation_player.play(anim, 1)
+	if restart and time >= 0.0:
 		var t: float = time * animation_player.sprite_frames.get_animation_speed(anim)
 		animation_player.set_frame_and_progress(floori(t), fmod(t, 1.0))
 	
@@ -344,7 +350,7 @@ func _play_animation_ANIMATESYMBOL(anim: StringName = &"", restart: bool = true,
 		animation_player.frame_progress = fmod(t, 1.0)
 
 func _is_anim_looped_ANIMATEDSPRITE(anim: StringName) -> bool:
-	if not animation_player.sprite_frames:
+	if not animation_player.sprite_frames or not animation_player.sprite_frames.has_animation(anim):
 		return false
 	
 	return animation_player.sprite_frames.get_animation_loop(anim)
