@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dddh323rffgon"]
+
+[ext_resource type="Script" uid="uid://bj7tgh8jkngdx" path="res://noah/game/character.gd" id="1_3qf0p"]
+[ext_resource type="SpriteFrames" uid="uid://c4b4opoweo3x7" path="res://Funkin-Modpack/funkin/assets/characters/spooky kids/spooky_kids.res" id="2_gedfe"]
+
+[node name="Spooky Kids" type="Node2D" unique_id=1315903314 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_3qf0p")
+animation_player = NodePath("AnimatedSprite2D")
+animation_names = Dictionary[StringName, StringName]({
+&"down": &"spooky DOWN note",
+&"idle": &"spooky dance idle",
+&"idle_left": &"idle_left",
+&"idle_right": &"idle_right",
+&"left": &"note sing left",
+&"right": &"spooky sing right",
+&"up": &"spooky UP NOTE"
+})
+offsets = Dictionary[StringName, Vector2]({
+&"idle_left": Vector2(-48, -256),
+&"idle_right": Vector2(-48, -256),
+&"note sing left": Vector2(-136, -248),
+&"spooky DOWN note": Vector2(-24, -176),
+&"spooky UP NOTE": Vector2(-64, -264),
+&"spooky dance idle": Vector2(-48, -256),
+&"spooky sing right": Vector2(80, -248)
+})
+dance_animations = Array[StringName]([&"idle_left", &"idle_right"])
+dance_rate = 0
+icons = "uid://bb3qik1pfqgux"
+color = Color(0.764706, 0.643137, 0.556863, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1967689494]
+z_index = -1
+use_parent_material = true
+position = Vector2(-48, -256)
+sprite_frames = ExtResource("2_gedfe")
+animation = &"idle_left"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

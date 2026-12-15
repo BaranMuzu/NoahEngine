@@ -1,0 +1,68 @@
+extends Node2D
+
+@export var intro_done: bool = true
+var can_click = true
+var flashing_colors = PackedColorArray([
+	Color(0, 0.07451, 0.176471),
+	Color(0.141449, 0, 0.175781),
+	Color(0.242188, 0, 0.119202)]
+	)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$"UI/Splash Messages".sprite_frames = load("uid://d0226owhgqr41")
+	$AnimationPlayer.play("start")
+	Global.set_window_title("Start Screen")
+	
+	if not SoundManager.music.playing:
+		SoundManager.music.play()
+	
+	update_bind_text(-1, 1)
+	Input.joy_connection_changed.connect(self.update_bind_text)
+	
+	$Conductor.stream_player = SoundManager.music
+	$Conductor.time_changes[0.0].x = SoundManager.music.stream.get_bpm()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+	# Pressing enter
+	if Input.is_action_just_pressed("menu_accept"):
+		if intro_done:
+			if can_click:
+				$AnimationPlayer.play("press_enter")
+				SoundManager.accept.play()
+				can_click = false
+		else:
+			$AnimationPlayer.play("intro_finish")
+
+
+func _on_conductor_new_beat(current_beat, measure_relative):
+	# Metronome Bop Animation
+	if(measure_relative % 2 == 0):
+		%Metronome.can_dance = true
+		%Metronome.play_animation("idle", $Conductor.seconds_per_beat * 2)
+	
+	if intro_done:
+		var tween = create_tween()
+		tween.set_parallel(true)
+		# Background color phase
+		$Background/ColorRect.color = flashing_colors[current_beat % flashing_colors.size()]
+		tween.tween_property($Background/ColorRect, "color", Color(0, 0, 0), 0.3)
+		
+		# "Press enter" text color phasing, i most definitely could've done a sine equation
+		if(current_beat % 2 == 0):
+			tween.tween_property($"UI/Play Label", "theme_override_colors/font_color", Color(0, 0.366667, 1, 0.8), $Conductor.seconds_per_beat * 2)
+		else:
+			tween.tween_property($"UI/Play Label", "theme_override_colors/font_color", Color(0.501961, 0.682353, 1, 0.8), $Conductor.seconds_per_beat * 2)
+	
+	NoahTools.bop_tween($UI/Logo, "scale", Vector2(0.95, 0.95), Vector2(0.9, 0.9), 0.2, Tween.TRANS_QUAD)
+
+
+func update_bind_text(d: int, i: int):
+	$"UI/Play Label".text = "Press " + NoahTools.get_bind_string(&"menu_accept") + " to Play"
+
+
+func _on_animation_player_animation_finished(anim_name):
+	if anim_name == "press_enter":
+		Global.change_scene_to(Constants.MAIN_MENU_SCENE)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://svn606p6k0w0"
+path="res://.godot/imported/menu scroll.ogg-785df54da330e36e2d345ca7f463bb5e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Funkin-Modpack/funkin/assets/sounds/menu_sounds/menu scroll.ogg"
+dest_files=["res://.godot/imported/menu scroll.ogg-785df54da330e36e2d345ca7f463bb5e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

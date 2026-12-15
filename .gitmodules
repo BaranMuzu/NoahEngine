@@ -1,6 +1,3 @@
-[submodule "Funkin-Modpack"]
-	path = Funkin-Modpack
-	url = https://github.com/noxhy/Funkin-Modpack
 [submodule "addons/sparrow_to_spriteframes"]
 	path = addons/sparrow_to_spriteframes
 	url = https://github.com/FixedData/sparrow_to_spriteframes

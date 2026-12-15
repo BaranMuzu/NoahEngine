@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://1ds41w4uwiao"]
+
+[ext_resource type="Script" uid="uid://cblocwqwyjjjy" path="res://Funkin-Modpack/funkin/menus/freeplay/atlas_sprite.gd" id="1_xix07"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="2_5km72"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="3_durdr"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_wmtgs"]
+
+[sub_resource type="Resource" id="Resource_yoniv"]
+script = ExtResource("4_wmtgs")
+folder = "res://Funkin-Modpack/funkin/assets/images/menus/character_select/characters/pico/neneChill"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[node name="Nene" type="Node2D" unique_id=472532452]
+script = ExtResource("1_xix07")
+animation_data = Dictionary[String, String]({
+"cancel": "Nene cs deselect",
+"confirm": "Nene cs confirm",
+"idle": "nene cs idle",
+"in": "pico slide in",
+"out": "pico slide out",
+"unlock": "pico unlocked"
+})
+animation = "idle"
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=592072261]
+script = ExtResource("2_5km72")
+symbol_libraries = Array[ExtResource("3_durdr")]([SubResource("Resource_yoniv")])
+symbol = &"nene cs idle"
+autoplay = &"nene cs idle"
+centered = false
+
+[connection signal="finished" from="." to="." method="done"]
+[connection signal="looped" from="." to="." method="loop"]
